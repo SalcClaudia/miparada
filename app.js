@@ -828,12 +828,16 @@ function validateUnit(unit) {
   }
   if (!Number.isInteger(unit.capacidad) || unit.capacidad <= 0) {
     errors.capacidad = "La capacidad debe ser un número entero mayor que 0.";
+  } else if (unit.capacidad > 100) {
+    errors.capacidad = "La capacidad no puede ser mayor que 100.";
   }
   if (!Number.isInteger(unit.asientosDisponibles) || unit.asientosDisponibles < 0 || unit.asientosDisponibles > unit.capacidad) {
     errors.asientosDisponibles = "Los asientos deben estar entre 0 y la capacidad de la unidad.";
   }
   if (!Number.isFinite(unit.distanciaParada) || unit.distanciaParada <= 0) {
     errors.distanciaParada = "La distancia debe ser un número mayor que 0.";
+  } else if (unit.distanciaParada > 50) {
+    errors.distanciaParada = "La distancia no puede ser mayor que 50 km.";
   }
   const route = findRouteByNumber(unit.ruta);
   if (!route) {
