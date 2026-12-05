@@ -1,0 +1,125 @@
+{
+  "rutas": [
+    {
+      "numero": 1,
+      "nombre": "Valencia - Naguanagua",
+      "origen": "Terminal de Pasajeros Big Low Center, Valencia",
+      "destino": "Centro de Naguanagua",
+      "paradas": [
+        "Terminal de Pasajeros Big Low Center, Valencia",
+        "Avenida Bolívar Norte",
+        "Parada Centro",
+        "Avenida Universidad",
+        "Centro de Naguanagua"
+      ],
+      "horario": "05:00-21:00",
+      "velocidadPromedio": 25,
+      "estado": "en servicio"
+    },
+    {
+      "numero": 2,
+      "nombre": "Valencia - Guacara",
+      "origen": "Avenida Lara, Valencia",
+      "destino": "Centro de Guacara",
+      "paradas": [
+        "Avenida Lara, Valencia",
+        "Parada Centro",
+        "Avenida Intercomunal",
+        "Centro de Guacara"
+      ],
+      "horario": "05:30-20:30",
+      "velocidadPromedio": 30,
+      "estado": "en servicio"
+    },
+    {
+      "numero": 3,
+      "nombre": "Valencia - San Diego",
+      "origen": "Plaza de Toros, Valencia",
+      "destino": "Centro de San Diego",
+      "paradas": [
+        "Plaza de Toros, Valencia",
+        "Avenida Las Ferias",
+        "Parada Centro",
+        "Avenida Don Julio Centeno",
+        "Centro de San Diego"
+      ],
+      "horario": "05:00-20:00",
+      "velocidadPromedio": 28,
+      "estado": "en servicio"
+    },
+    {
+      "numero": 4,
+      "nombre": "Valencia - Tocuyito",
+      "origen": "Avenida Bolívar, Valencia",
+      "destino": "Centro de Tocuyito",
+      "paradas": [
+        "Avenida Bolívar, Valencia",
+        "Parada Centro",
+        "Avenida Las Industrias",
+        "Centro de Tocuyito"
+      ],
+      "horario": "05:30-19:30",
+      "velocidadPromedio": 27,
+      "estado": "en servicio"
+    },
+    {
+      "numero": 5,
+      "nombre": "Valencia - Puerto Cabello",
+      "origen": "Terminal de Pasajeros Big Low Center, Valencia",
+      "destino": "Terminal de Puerto Cabello",
+      "paradas": [
+        "Terminal de Pasajeros Big Low Center, Valencia",
+        "Parada Centro",
+        "Autopista Valencia-Puerto Cabello",
+        "Terminal de Puerto Cabello"
+      ],
+      "horario": "06:00-18:00",
+      "velocidadPromedio": 45,
+      "estado": "no"
+    }
+  ],
+  "unidades": [
+    {
+      "placa": "AB123CD",
+      "ruta": 1,
+      "capacidad": 32,
+      "asientosDisponibles": 8,
+      "distanciaParada": 1.4
+    },
+    {
+      "placa": "AC456EF",
+      "ruta": 1,
+      "capacidad": 32,
+      "asientosDisponibles": 14,
+      "distanciaParada": 3.2
+    },
+    {
+      "placa": "AD789GH",
+      "ruta": 2,
+      "capacidad": 40,
+      "asientosDisponibles": 6,
+      "distanciaParada": 2.1
+    },
+    {
+      "placa": "AE234JK",
+      "ruta": 3,
+      "capacidad": 30,
+      "asientosDisponibles": 11,
+      "distanciaParada": 0.8
+    },
+    {
+      "placa": "AF567LM",
+      "ruta": 4,
+      "capacidad": 36,
+      "asientosDisponibles": 19,
+      "distanciaParada": 4.5
+    },
+    {
+      "placa": "AG890NP",
+      "ruta": 5,
+      "capacidad": 44,
+      "asientosDisponibles": 0,
+      "distanciaParada": 5
+    }
+  ]
+}

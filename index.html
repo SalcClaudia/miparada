@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>MiParada | Transporte público en vivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container navigation" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="MiParada, inicio">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="15" rx="3"></rect>
+            <path d="M3 10h18M7 4V2m10 2V2M7 19v2m10-2v2"></path>
+            <circle cx="7.5" cy="15" r="1"></circle>
+            <circle cx="16.5" cy="15" r="1"></circle>
+          </svg>
+        </span>
+        <span>Mi<span class="brand-accent">Parada</span></span>
+      </a>
+
+      <ul class="desktop-menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#mapa">Mapa</a></li>
+        <li><a href="#llegadas">Llegadas</a></li>
+        <li><a href="#favoritos">Favoritos</a></li>
+      </ul>
+
+      <details class="mobile-menu">
+        <summary aria-label="Abrir o cerrar el menú de navegación">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg class="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="m18 6-12 12M6 6l12 12"></path>
+          </svg>
+        </summary>
+        <ul class="mobile-menu-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#mapa">Mapa</a></li>
+          <li><a href="#llegadas">Llegadas</a></li>
+          <li><a href="#favoritos">Favoritos</a></li>
+        </ul>
+      </details>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero" aria-labelledby="page-title">
+      <div class="container hero-content">
+        <span class="live-badge">
+          <span class="live-dot" aria-hidden="true"></span>
+          Transporte urbano en vivo
+        </span>
+        <h1 id="page-title">
+          Deja de esperar sin saber:
+          <span>conoce cuándo llega tu autobús</span>
+        </h1>
+        <p class="hero-description">
+          MiParada te muestra en tiempo real las rutas, las paradas cercanas y el tiempo estimado de
+          llegada de cada autobús, para que planifiques tu viaje sin perder tiempo.
+        </p>
+        <a class="hero-button" href="#buscar">
+          Buscar mi parada
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14m-7-7 7 7 7-7"></path>
+          </svg>
+        </a>
+        <ul class="highlights" aria-label="Ventajas de MiParada">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"></path>
+              <circle cx="7.5" cy="18" r="1.5"></circle>
+              <circle cx="17.5" cy="18" r="1.5"></circle>
+            </svg>
+            Rutas en tiempo real
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="2.5"></circle>
+            </svg>
+            Paradas cercanas
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+            Tiempo estimado de llegada
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="panel-rutas" class="route-panel" aria-labelledby="panel-rutas-title">
+      <div class="container route-panel-content">
+        <header class="route-panel-intro">
+          <span class="module-badge">Módulo interactivo</span>
+          <h2 id="panel-rutas-title">Panel de rutas</h2>
+          <p>Consulta las llegadas en vivo y revisa las rutas de transporte disponibles.</p>
+        </header>
+
+        <section id="llegadas" class="arrival-panel" aria-labelledby="arrivals-title">
+          <div class="arrival-heading">
+            <div>
+              <h3 id="arrivals-title">Próximas llegadas · Parada Centro</h3>
+              <p>Toca una tarjeta para ver el recorrido. Se actualiza cada 10 s.</p>
+            </div>
+            <ul class="seat-legend" aria-label="Leyenda de asientos">
+              <li><span class="seat-dot seat-high" aria-hidden="true"></span>Muchos asientos</li>
+              <li><span class="seat-dot seat-medium" aria-hidden="true"></span>Pocos asientos</li>
+              <li><span class="seat-dot seat-low" aria-hidden="true"></span>Casi lleno</li>
+            </ul>
+          </div>
+          <ul id="arrivals-list" class="arrivals-grid"></ul>
+          <button id="arrivals-toggle-button" class="arrivals-more-button" type="button" aria-controls="arrivals-list" aria-expanded="false" hidden>Ver más unidades</button>
+        </section>
+
+        <div class="route-tools-grid">
+          <section id="rutas" class="panel routes-section" aria-labelledby="routes-title">
+            <header class="section-heading">
+              <div>
+                <h3 id="routes-title">Rutas disponibles</h3>
+                <p>Valencia, Carabobo</p>
+              </div>
+            </header>
+            <label class="sr-only" for="route-search">Buscar ruta por número o nombre</label>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-4-4"></path>
+              </svg>
+              <input id="route-search" type="search" aria-controls="routes-table" placeholder="Buscar por número o nombre (ej. 01 o Naguanagua)">
+              <button id="clear-route-search" class="clear-search" type="button" aria-label="Limpiar búsqueda" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="m18 6-12 12M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+            <p id="routes-error" class="message error-message" role="alert" hidden></p>
+            <div class="table-wrapper">
+              <table id="routes-table">
+                <caption class="sr-only">Rutas de transporte urbano de Valencia, Carabobo</caption>
+                <thead class="routes-table-head">
+                  <tr>
+                    <th scope="col">Ruta</th>
+                    <th scope="col">Origen</th>
+                    <th scope="col">Destino</th>
+                    <th scope="col">Horario</th>
+                    <th scope="col">Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="routes-table-body"></tbody>
+              </table>
+              <p id="routes-empty" class="empty-state" role="status" hidden></p>
+            </div>
+          </section>
+
+          <section id="registro" class="panel registration-section" aria-labelledby="register-title">
+            <header class="section-heading">
+              <div>
+                <p class="eyebrow">Mantén la información al día</p>
+                <h3 id="register-title">Registrar una unidad</h3>
+              </div>
+            </header>
+            <form id="unit-form" novalidate>
+              <div class="form-grid">
+                <label>
+                  <span class="field-label">Placa <span class="required-indicator" aria-hidden="true">*</span></span>
+                  <input id="plate" class="field-control" name="placa" type="text" autocomplete="off" aria-describedby="plate-error" placeholder="Ej. AB123CD" required>
+                  <span id="plate-error" class="form-field-error" hidden></span>
+                </label>
+                <label>
+                  <span class="field-label">Ruta <span class="required-indicator" aria-hidden="true">*</span></span>
+                  <select id="route" class="field-control" name="ruta" aria-describedby="route-error" required>
+                    <option value="">Selecciona una ruta</option>
+                  </select>
+                  <span id="route-error" class="form-field-error" hidden></span>
+                </label>
+                <label>
+                  <span class="field-label">Capacidad <span class="required-indicator" aria-hidden="true">*</span></span>
+                  <input id="capacity" class="field-control" name="capacidad" type="number" min="1" step="1" aria-describedby="capacity-error" placeholder="Ej. 32" required>
+                  <span id="capacity-error" class="form-field-error" hidden></span>
+                </label>
+                <label>
+                  <span class="field-label">Asientos disponibles <span class="required-indicator" aria-hidden="true">*</span></span>
+                  <input id="seats" class="field-control" name="asientosDisponibles" type="number" min="0" step="1" aria-describedby="seats-error" placeholder="Ej. 12" required>
+                  <span id="seats-error" class="form-field-error" hidden></span>
+                </label>
+                <label>
+                  <span class="field-label">Distancia a la parada (km) <span class="required-indicator" aria-hidden="true">*</span></span>
+                  <input id="distance" class="field-control" name="distanciaParada" type="number" min="0.01" step="any" aria-describedby="distance-error" placeholder="Ej. 1.5" required>
+                  <span id="distance-error" class="form-field-error" hidden></span>
+                </label>
+              </div>
+              <button type="submit">Registrar unidad</button>
+              <p id="form-message" class="message" role="status" aria-live="polite" hidden></p>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="buscar" class="dashboard-section" aria-label="Panel principal">
+      <div class="container dashboard-content">
+        <form id="dashboard-search-form" class="dashboard-search" role="search">
+          <label class="sr-only" for="dashboard-search-input">Buscar ruta, parada o unidad</label>
+          <div class="dashboard-search-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4-4"></path>
+            </svg>
+            <input id="dashboard-search-input" type="search" aria-controls="arrivals-list" placeholder="Busca una ruta, parada o unidad (ej. 1 o Naguanagua)">
+          </div>
+          <button type="submit">Buscar</button>
+        </form>
+
+        <div class="dashboard-grid">
+          <section id="mapa" class="map-panel" aria-labelledby="map-title">
+            <header class="map-panel-header">
+              <div>
+                <h2 id="map-title">Mapa de la ruta</h2>
+                <p id="map-route-summary">Selecciona una ruta para ver su recorrido.</p>
+              </div>
+              <div class="map-route-controls">
+                <label class="sr-only" for="map-route-select">Seleccionar ruta del mapa</label>
+                <select id="map-route-select"></select>
+                <span id="map-route-status" class="map-live-status"></span>
+              </div>
+            </header>
+            <div id="route-map" class="route-map" role="img" aria-label="Mapa simulado de una ruta de transporte"></div>
+            <ul class="map-legend" aria-label="Leyenda del mapa">
+              <li><span class="legend-stop" aria-hidden="true"></span>Parada</li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+                  <path d="M3 10h18M7 19v2m10-2v2"></path>
+                  <circle cx="7.5" cy="15" r="1"></circle>
+                  <circle cx="16.5" cy="15" r="1"></circle>
+                </svg>
+                Autobús
+              </li>
+              <li><span class="legend-location" aria-hidden="true"></span>Tú estás aquí</li>
+              <li id="map-distance-label">
+                <span class="legend-distance" aria-hidden="true"></span>
+                Unidad más cercana: —
+              </li>
+            </ul>
+          </section>
+
+          <section id="favoritos" class="favorites-panel" aria-labelledby="favorites-title">
+            <header class="favorites-heading">
+              <div>
+                <h2 id="favorites-title">Mis paradas favoritas</h2>
+                <p>Marca con la estrella las paradas que usas a diario.</p>
+              </div>
+              <span id="favorites-count" class="favorites-count">0 guardadas</span>
+            </header>
+            <p id="favorites-error" class="message error-message" role="alert" hidden></p>
+            <ul id="favorites-list" class="favorites-list"></ul>
+            <p id="favorites-empty" class="favorites-empty" hidden>No hay paradas disponibles.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="container">MiParada © 2026 – Proyecto Final de Programación</p>
+  </footer>
+</body>
+</html>
