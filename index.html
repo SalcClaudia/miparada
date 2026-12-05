@@ -108,6 +108,32 @@
           <p>Consulta las llegadas en vivo y revisa las rutas de transporte disponibles.</p>
         </header>
 
+        <section class="daily-summary-panel" aria-labelledby="daily-summary-title">
+          <div class="daily-summary-header">
+            <h3 id="daily-summary-title">Resumen del día</h3>
+            <button id="download-daily-report" type="button">Descargar reporte</button>
+          </div>
+          <div class="daily-summary-grid">
+            <article class="daily-summary-card">
+              <h4>Unidades activas</h4>
+              <p id="daily-summary-active-units" class="daily-summary-value">0</p>
+            </article>
+            <article class="daily-summary-card">
+              <h4>Rutas en servicio</h4>
+              <p id="daily-summary-routes" class="daily-summary-value">0 de 0</p>
+            </article>
+            <article class="daily-summary-card">
+              <h4>Próxima llegada</h4>
+              <p id="daily-summary-next-arrival" class="daily-summary-value">—</p>
+              <p id="daily-summary-next-route" class="daily-summary-detail"></p>
+            </article>
+            <article class="daily-summary-card">
+              <h4>Asientos libres</h4>
+              <p id="daily-summary-free-seats" class="daily-summary-value">0</p>
+            </article>
+          </div>
+        </section>
+
         <section id="llegadas" class="arrival-panel" aria-labelledby="arrivals-title">
           <div class="arrival-heading">
             <div>

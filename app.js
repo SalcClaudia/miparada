@@ -9,6 +9,11 @@ const routesError = document.querySelector("#routes-error");
 const routesEmpty = document.querySelector("#routes-empty");
 const routeSearch = document.querySelector("#route-search");
 const clearRouteSearch = document.querySelector("#clear-route-search");
+const dailySummaryActiveUnits = document.querySelector("#daily-summary-active-units");
+const dailySummaryRoutes = document.querySelector("#daily-summary-routes");
+const dailySummaryNextArrival = document.querySelector("#daily-summary-next-arrival");
+const dailySummaryNextRoute = document.querySelector("#daily-summary-next-route");
+const dailySummaryFreeSeats = document.querySelector("#daily-summary-free-seats");
 const arrivalsList = document.querySelector("#arrivals-list");
 const arrivalsToggleButton = document.querySelector("#arrivals-toggle-button");
 const unitForm = document.querySelector("#unit-form");
@@ -25,6 +30,7 @@ const favoritesList = document.querySelector("#favorites-list");
 const favoritesCount = document.querySelector("#favorites-count");
 const favoritesError = document.querySelector("#favorites-error");
 const favoritesEmpty = document.querySelector("#favorites-empty");
+const downloadDailyReportButton = document.querySelector("#download-daily-report");
 const arrivalsMessage = document.createElement("p");
 arrivalsMessage.className = "message success-message";
 arrivalsMessage.setAttribute("role", "status");
@@ -694,7 +700,104 @@ function deleteUserUnit(plate) {
   arrivalsList.querySelector(".arrival-toggle")?.focus({ preventScroll: true });
 }
 
+// Calcula las métricas diarias usando solo unidades de rutas activas.
+function calculateDailySummary() {
+  const activeUnits = units
+    .map((unit) => ({ unit, route: findRouteByNumber(unit.ruta) }))
+    .filter((unitWithRoute) => unitWithRoute.route && isRouteInService(unitWithRoute.route));
+  const closestArrival = activeUnits
+    .slice()
+    .sort((firstUnit, secondUnit) => firstUnit.unit.minutosRestantes - secondUnit.unit.minutosRestantes)[0];
+  const activeRouteCount = routes.filter(isRouteInService).length;
+
+  return {
+    activeUnitCount: activeUnits.length,
+    activeRouteCount,
+    totalRouteCount: routes.length,
+    closestArrival,
+    freeSeatCount: activeUnits.reduce((total, { unit }) => total + Number(unit.asientosDisponibles), 0)
+  };
+}
+
+// Actualiza los indicadores del resumen con texto seguro para la interfaz.
+function renderDailySummary() {
+  const summary = calculateDailySummary();
+  dailySummaryActiveUnits.textContent = String(summary.activeUnitCount);
+  dailySummaryRoutes.textContent = `${summary.activeRouteCount} de ${summary.totalRouteCount}`;
+  dailySummaryFreeSeats.textContent = String(summary.freeSeatCount);
+
+  if (!summary.closestArrival) {
+    dailySummaryNextArrival.textContent = "—";
+    dailySummaryNextRoute.textContent = "Sin unidades activas";
+    return;
+  }
+
+  const { unit, route } = summary.closestArrival;
+  dailySummaryNextArrival.textContent = unit.minutosRestantes === 0
+    ? "¡Ya llegó!"
+    : `${unit.minutosRestantes} min`;
+  dailySummaryNextRoute.textContent = `Ruta ${route.numero} · ${unit.placa}`;
+}
+
+// Genera y descarga un CSV con las unidades activas ordenadas por tiempo de llegada.
+function exportDailyReport() {
+  const activeUnits = units
+    .map((unit) => ({ unit, route: findRouteByNumber(unit.ruta) }))
+    .filter((unitWithRoute) => unitWithRoute.route && isRouteInService(unitWithRoute.route))
+    .sort((firstUnit, secondUnit) => firstUnit.unit.minutosRestantes - secondUnit.unit.minutosRestantes);
+  const headers = [
+    "Placa",
+    "Ruta",
+    "Nombre de la ruta",
+    "Capacidad",
+    "Asientos disponibles",
+    "Ocupación (%)",
+    "Distancia (km)",
+    "Minutos para llegar",
+    "Estado de asientos"
+  ];
+  const rows = activeUnits.map(({ unit, route }) => [
+    unit.placa,
+    route.numero,
+    route.nombre,
+    unit.capacidad,
+    unit.asientosDisponibles,
+    unit.capacidad > 0
+      ? Math.round(((unit.capacidad - unit.asientosDisponibles) / unit.capacidad) * 100)
+      : 0,
+    unit.distanciaParada,
+    unit.minutosRestantes,
+    getSeatStatus(unit).label
+  ]);
+  const freeSeatTotal = activeUnits.reduce((total, { unit }) => total + Number(unit.asientosDisponibles), 0);
+  rows.push([`Totales (${activeUnits.length} unidades)`, "", "", "", freeSeatTotal, "", "", "", ""]);
+
+  const escapeCsvValue = (value) => {
+    const text = String(value);
+    return /[;"\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  };
+  const csvContent = [headers, ...rows]
+    .map((row) => row.map(escapeCsvValue).join(";"))
+    .join("\r\n");
+  const currentDate = new Date();
+  const dateParts = [
+    currentDate.getFullYear(),
+    String(currentDate.getMonth() + 1).padStart(2, "0"),
+    String(currentDate.getDate()).padStart(2, "0")
+  ];
+  const filename = `miparada-reporte-${dateParts.join("-")}.csv`;
+  const downloadLink = document.createElement("a");
+  const reportUrl = URL.createObjectURL(new Blob(["\uFEFF", csvContent], { type: "text/csv;charset=utf-8" }));
+  downloadLink.href = reportUrl;
+  downloadLink.download = filename;
+  document.body.append(downloadLink);
+  downloadLink.click();
+  downloadLink.remove();
+  window.setTimeout(() => URL.revokeObjectURL(reportUrl), 1000);
+}
+
 function renderUnits() {
+  renderDailySummary();
   const focusedToggle = document.activeElement instanceof HTMLElement && document.activeElement.matches(".arrival-toggle")
     ? document.activeElement.dataset.plate
     : null;
@@ -924,6 +1027,8 @@ window.matchMedia("(max-width: 767px)").addEventListener("change", () => {
   showAllUnits = false;
   renderUnits();
 });
+
+downloadDailyReportButton.addEventListener("click", exportDailyReport);
 
 dashboardSearchForm.addEventListener("submit", (event) => {
   event.preventDefault();
